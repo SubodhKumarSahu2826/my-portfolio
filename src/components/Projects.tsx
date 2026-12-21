@@ -20,6 +20,33 @@ const Projects = () => {
 
   // ✅ CHANGE #2: Added liveDemo and github URLs to each project
   const projects = [
+    {
+      title: 'Glass-GPT',
+      description:
+        'GPT-2 Small (124M) rebuilt from scratch in PyTorch with KV caching, nucleus sampling, and an interactive 3D Apple Liquid Glass studio for live attention and layer inspection.',
+      tech: ['PyTorch', 'FastAPI', 'GPT-2', 'Transformers', 'JavaScript', 'Gradio'],
+      thumbnail: '/Projects Images/Glass-GPT.png',
+      liveDemo: 'https://huggingface.co/spaces/SubodhKumarSahu2826/Glass-GPT',
+      github: 'https://github.com/SubodhKumarSahu2826/Glass-GPT',
+    },
+    {
+      title: 'Model Distillation Pipeline',
+      description:
+        'End-to-end LLM distillation pipeline extracting structured receipt JSON from a Qwen2.5-7B teacher into a 4.7× smaller Qwen2.5-1.5B QLoRA student with Pydantic contracts and automated evaluation.',
+      tech: ['Python', 'PyTorch', 'QLoRA', 'PEFT', 'llama.cpp', 'Pydantic'],
+      thumbnail: '/Projects Images/Distillation-Pipeline.png',
+      liveDemo: null,
+      github: 'https://github.com/SubodhKumarSahu2826/distillation-pipeline',
+    },
+    {
+      title: 'Agentic Adaptive RAG',
+      description:
+        'Intelligent Retrieval-Augmented Generation system orchestrated with LangGraph to dynamically route queries across indexed Qdrant documents, general LLM knowledge, and live Tavily web search.',
+      tech: ['Python', 'LangGraph', 'FastAPI', 'Qdrant', 'MongoDB', 'Streamlit'],
+      thumbnail: '/Projects Images/Adaptive-RAG.png',
+      liveDemo: null,
+      github: 'https://github.com/SubodhKumarSahu2826/Agentic_Adaptive-RAG',
+    },
         {
       title: 'T5-Text Summarization Model',
       description:
