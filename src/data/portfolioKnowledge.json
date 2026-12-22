@@ -1,0 +1,226 @@
+{
+  "profile": {
+    "name": "Subodh Kumar Sahu",
+    "headline": "Computer Engineering Graduate · AI/ML Engineer & Full-Stack Developer",
+    "summary": "Builds production-grade AI/ML applications, LLM systems from scratch, model distillation pipelines, agentic RAG workflows, and scalable full-stack products.",
+    "email": "subodhkumarsahu.dev@gmail.com",
+    "resumeUrl": "/Resume_Subodh.pdf",
+    "links": {
+      "github": "https://github.com/SubodhKumarSahu2826",
+      "linkedin": "https://www.linkedin.com/in/subodhkumarsahu98/",
+      "x": "https://x.com/Sahu_Subodh26",
+      "huggingface": "https://huggingface.co/spaces/SubodhKumarSahu2826/Glass-GPT"
+    }
+  },
+  "projects": [
+    {
+      "id": "glass-gpt",
+      "title": "Glass-GPT",
+      "category": "LLMs & GenAI",
+      "featured": true,
+      "summary": "GPT-2 Small (124,439,808 parameters) rebuilt from scratch in PyTorch with KV caching, nucleus sampling (Top-p), repetition penalty, and an interactive 3D Apple Liquid Glass studio for live neural inspection.",
+      "details": "Implements all 12 causal multi-head self-attention blocks (12 heads, head_dim=64, embedding=768, FFN=3,072 with GELU tanh, 50,257 BPE vocab, 1,024 context window) and tied LM head weights, loading OpenAI's official openai-community/gpt2 checkpoint. Auto-detects CUDA, Apple Silicon MPS, or CPU. Includes three pages: Studio (SSE streaming, O(n) vs O(n²) KV cache toggle with live tok/s meter, confidence token highlighting, Compare A/B, interactive Branch Tree), Architecture Explorer (15-slab 3D forward pass stack, per-head attention matrix/arcs, Logit Lens), and Learn (11 interactive animated lessons). Includes pytest suite and numerical parity verification against Hugging Face GPT2LMHeadModel.",
+      "tech": ["PyTorch", "FastAPI", "GPT-2", "Transformers", "JavaScript", "Gradio", "SSE"],
+      "metrics": ["124M params from scratch", "O(n) KV cache toggle", "HF numerical parity", "12 blocks × 12 heads"],
+      "liveDemo": "https://huggingface.co/spaces/SubodhKumarSahu2826/Glass-GPT",
+      "github": "https://github.com/SubodhKumarSahu2826/Glass-GPT",
+      "keywords": ["glass", "gpt", "gpt2", "gpt-2", "transformer", "pytorch", "kv cache", "attention", "logit lens", "studio", "huggingface", "hugging face", "liquid glass", "124m", "scratch", "sampling", "branch tree", "llm", "live demo"]
+    },
+    {
+      "id": "distillation-pipeline",
+      "title": "Model Distillation Pipeline",
+      "category": "Fine-Tuning & Eval",
+      "featured": true,
+      "summary": "End-to-end LLM distillation pipeline extracting structured receipt JSON (receipt-v1 Pydantic schema) from a Qwen2.5-7B-Instruct teacher into a 4.7× smaller Qwen2.5-1.5B-Instruct QLoRA student, designed to measure the exact break-even requests/day where self-hosting beats renting teacher APIs.",
+      "details": "Built in disciplined phases with experiment tracking, frozen leakage-safe test splits, and automated evaluation. The accepted teacher (Qwen2.5-7B-Instruct-Q4_K_M via llama.cpp on free Kaggle Tesla P100, $0 spent) iterated across extract-v1 (0.407 F1) → +postproc-v1 (0.636) → extract-v2 (0.735) → extract-v3 (0.740) → extract-v4 (0.745) → extract-v5 + postproc-v1 (0.7500 field-F1, line_items 0.38, 100% schema validity, 0/50 failures). Phase 2 materialized a clean 690 train / 70 val corpus (800 labels generated, 8 test-leaks excluded, 32 duplicates dropped, 0 schema-invalid, $0 cost). Phase 3 locks the student at Qwen2.5-1.5B-Instruct with a custom QLoRA trainer (src/distill/train.py) that masks prompt tokens out of the loss directly without trl/datasets bloat. 169 pytest tests pass and ruff is clean.",
+      "tech": ["Python", "PyTorch", "QLoRA", "PEFT", "llama.cpp", "Pydantic", "pytest"],
+      "metrics": ["0.750 teacher F1 (from 0.407)", "100% schema validity", "690 train / 70 val corpus", "4.7× size reduction (7B → 1.5B)", "$0 Kaggle P100 spend", "169 pytest passed"],
+      "liveDemo": null,
+      "github": "https://github.com/SubodhKumarSahu2826/distillation-pipeline",
+      "keywords": ["distill", "distillation", "fine-tune", "finetune", "qlora", "lora", "peft", "qwen", "cord", "receipt", "json", "pydantic", "teacher", "student", "llama.cpp", "kaggle", "p100", "f1", "metrics", "benchmark", "eval", "break-even"]
+    },
+    {
+      "id": "adaptive-rag",
+      "title": "Agentic Adaptive RAG",
+      "category": "Agents & RAG",
+      "featured": true,
+      "summary": "End-to-end Retrieval-Augmented Generation system orchestrated with LangGraph that dynamically analyzes and routes each query to indexed documents, general LLM knowledge, or live web search.",
+      "details": "Seven-node LangGraph state machine: query_analysis → retriever (Qdrant vector search) → grade (relevance evaluation) → rewrite (query optimization loop) → generate, plus general_llm and web_search (Tavily) branches. Exposes an async FastAPI REST backend (POST /rag/query and POST /rag/documents/upload for PDF/TXT), persistent multi-session conversation memory in MongoDB (with in-memory fallback), OpenAI LLM integration, and an interactive Streamlit web app.",
+      "tech": ["Python", "LangGraph", "LangChain", "FastAPI", "Qdrant", "MongoDB", "OpenAI", "Tavily", "Streamlit"],
+      "metrics": ["3-way dynamic router", "7-node LangGraph workflow", "Self-correcting grade & rewrite loop", "Persistent MongoDB sessions"],
+      "liveDemo": null,
+      "github": "https://github.com/SubodhKumarSahu2826/Agentic_Adaptive-RAG",
+      "keywords": ["rag", "adaptive", "agent", "agentic", "langgraph", "langchain", "qdrant", "vector", "tavily", "web search", "mongodb", "streamlit", "rewrite", "grade", "router", "routing", "pdf", "chatbot"]
+    },
+    {
+      "id": "t5-summarizer",
+      "title": "T5-Text Summarization Model",
+      "category": "LLMs & GenAI",
+      "featured": false,
+      "summary": "AI-powered text summarization web application built with a fine-tuned T5 Transformer, FastAPI, PyTorch, and Hugging Face Transformers.",
+      "details": "Accepts long-form text and generates concise abstractive summaries through a FastAPI inference backend deployed live on Railway.",
+      "tech": ["Python", "FastAPI", "T5 Transformer", "PyTorch", "Hugging Face", "Transformers"],
+      "metrics": ["Fine-tuned T5", "Live Railway deployment"],
+      "liveDemo": "https://t5-text-summariser-production.up.railway.app/",
+      "github": "https://github.com/SubodhKumarSahu2826/T5-Text-Summariser",
+      "keywords": ["t5", "summarizer", "summarization", "nlp", "transformer", "railway", "hugging face"]
+    },
+    {
+      "id": "cyber-honeypot",
+      "title": "AI-Based Adaptive Cyber Honeypot",
+      "category": "ML & Security",
+      "featured": false,
+      "summary": "Dynamic threat detection system using AI-driven deception networks and containerized honeypots for cybersecurity monitoring.",
+      "details": "Combines Python ML models with Dockerized deception environments to observe and adapt to attacker behavior.",
+      "tech": ["Python", "ML", "Docker"],
+      "metrics": [],
+      "liveDemo": null,
+      "github": "https://github.com/SubodhKumarSahu2826/AI_Adaptive-cyber_honeypot",
+      "keywords": ["honeypot", "cyber", "cybersecurity", "security", "deception", "docker", "threat"]
+    },
+    {
+      "id": "kinova-bionic-hand",
+      "title": "Kinova Bionic Hand Control System",
+      "category": "Robotics & Embedded",
+      "featured": false,
+      "summary": "Real-time bionic hand control system for Kinova robotic arms with UART communication bridge and Kortex API integration, developed during the BARC internship.",
+      "details": "Connects hardware actuators over UART and TCP/UDP with Kinova's Kortex API in Python/C++ and ROS.",
+      "tech": ["Python", "C++", "Kortex API", "ROS", "UART", "TCP/UDP"],
+      "metrics": ["Built for BARC internship"],
+      "liveDemo": null,
+      "github": "https://github.com/SubodhKumarSahu2826/kinova-bionic-hand-control",
+      "keywords": ["kinova", "bionic", "hand", "arm", "robot", "robotics", "barc", "kortex", "uart", "ros", "hardware"]
+    },
+    {
+      "id": "drug-research-platform",
+      "title": "Drug Research Platform (Protein-Bind)",
+      "category": "AI & Full-Stack",
+      "featured": false,
+      "summary": "AI-powered platform for protein structure prediction and drug-binding analysis using NVIDIA NIM machine learning models.",
+      "details": "Built with Next.js, TypeScript, TailwindCSS, MongoDB, and NVIDIA NIM endpoints, deployed live on Vercel.",
+      "tech": ["TypeScript", "Next.js", "NVIDIA-NIM", "MongoDB", "TailwindCSS"],
+      "metrics": ["NVIDIA NIM integration", "Live on Vercel"],
+      "liveDemo": "https://protein-bind.vercel.app",
+      "github": "https://github.com/SubodhKumarSahu2826/Drug-Research-Platform",
+      "keywords": ["drug", "protein", "bind", "nvidia", "nim", "bio", "research", "nextjs", "next.js"]
+    },
+    {
+      "id": "face-attendance",
+      "title": "Face Recognition Attendance Management System",
+      "category": "Computer Vision",
+      "featured": false,
+      "summary": "Automated facial recognition attendance tracker built with Python, OpenCV, Flask, and a database backend with analytics and reports.",
+      "details": "Supports real-time detection and attendance logging.",
+      "tech": ["Python", "OpenCV", "Flask", "Database"],
+      "metrics": [],
+      "liveDemo": "https://face-recognition-attendance.herokuapp.com",
+      "github": "https://github.com/SubodhKumarSahu2826/Attendance-Management-System",
+      "keywords": ["face", "facial", "recognition", "opencv", "attendance", "flask", "vision", "cv"]
+    },
+    {
+      "id": "job-portal",
+      "title": "Job Application Portal Redesign",
+      "category": "Full-Stack",
+      "featured": false,
+      "summary": "Full-stack job application platform with dynamic filtering and resume analytics built using React, Node.js, and MongoDB.",
+      "details": "Streamlines candidate applications and search.",
+      "tech": ["React", "Node.js", "MongoDB"],
+      "metrics": [],
+      "liveDemo": null,
+      "github": "https://github.com/SubodhKumarSahu2826/Job-Application-Portal",
+      "keywords": ["job", "portal", "mern", "resume analytics"]
+    },
+    {
+      "id": "web3-crowdfunding",
+      "title": "Web3 Crowdfunding Application",
+      "category": "Web3",
+      "featured": false,
+      "summary": "Decentralized crowdfunding platform using Solidity smart contracts, React, and Web3.js for transparent fund management.",
+      "details": "Demonstrates on-chain campaign creation and funding.",
+      "tech": ["React", "Solidity", "Web3.js"],
+      "metrics": [],
+      "liveDemo": null,
+      "github": "https://github.com/SubodhKumarSahu2826/Crowdfunding-using-Smart-Contract",
+      "keywords": ["web3", "blockchain", "solidity", "crowdfunding", "smart contract"]
+    },
+    {
+      "id": "textsavvy",
+      "title": "TextSavvy - Web Accessibility Extension",
+      "category": "Browser Extension",
+      "featured": false,
+      "summary": "Chrome extension improving web accessibility with dyslexia-friendly fonts, text-to-speech, colorblind mode, and live page translation.",
+      "details": "Built with JavaScript, Chrome Extension API, HTML, and CSS.",
+      "tech": ["JavaScript", "Chrome API", "HTML", "CSS"],
+      "metrics": [],
+      "liveDemo": "https://chrome.google.com/webstore/detail/textsavvy",
+      "github": "https://github.com/SubodhKumarSahu2826/textsavvy-extension",
+      "keywords": ["textsavvy", "accessibility", "chrome", "extension", "dyslexia", "tts"]
+    },
+    {
+      "id": "beats-landing",
+      "title": "Beats 3 Headphone Landing Page",
+      "category": "Frontend",
+      "featured": false,
+      "summary": "Responsive product landing page featuring smooth animations, product showcase, and pricing layout.",
+      "details": "Built with React, CSS, and JavaScript.",
+      "tech": ["React", "CSS", "JavaScript"],
+      "metrics": [],
+      "liveDemo": "https://beats-headphone-landing-page.vercel.app/",
+      "github": "https://github.com/SubodhKumarSahu2826/Beats-Headphone-Landing-Page",
+      "keywords": ["beats", "headphone", "landing page", "ui"]
+    },
+    {
+      "id": "electricity-billing",
+      "title": "Electricity Billing System",
+      "category": "Desktop / Java",
+      "featured": false,
+      "summary": "Java and SQL desktop billing application covering customer administration, consumption tracking, and automated invoices.",
+      "details": "Built with Java GUI and relational SQL storage.",
+      "tech": ["Java", "SQL", "GUI"],
+      "metrics": [],
+      "liveDemo": null,
+      "github": null,
+      "keywords": ["electricity", "billing", "java", "sql", "desktop"]
+    }
+  ],
+  "experience": [
+    {
+      "role": "Software Development Intern",
+      "organization": "BARC (Bhabha Atomic Research Centre)",
+      "period": "2024",
+      "description": "Developed control software for a Kinova bionic arm using the Kortex API in C++, Python, and ROS, including UART/TCP-UDP hardware communication bridges."
+    },
+    {
+      "role": "Technical Head",
+      "organization": "IEEE Committee",
+      "period": "2023 - 2024",
+      "description": "Led technical initiatives and organized engineering workshops and technical events as Technical Head of the IEEE Committee."
+    },
+    {
+      "role": "Web Developer",
+      "organization": "Ecell Committee",
+      "period": "2023 - 2024",
+      "description": "Built and maintained the Entrepreneurship Cell committee website."
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Google Cloud Certified — Associate Cloud Engineer",
+      "issuer": "Google Cloud",
+      "year": "2024"
+    },
+    {
+      "title": "DevOps Fundamentals",
+      "issuer": "Linux Foundation",
+      "year": "2023"
+    }
+  ],
+  "skills": {
+    "AI & LLMs": ["PyTorch", "Transformers", "QLoRA", "PEFT", "llama.cpp", "LangGraph", "LangChain", "Scikit-learn", "OpenAI API", "NVIDIA NIM", "OpenCV"],
+    "Backend & Serving": ["FastAPI", "Gradio", "Node.js", "Express.js", "Flask", "REST APIs", "SSE Streaming", "Pydantic"],
+    "Frontend": ["React", "Next.js", "TypeScript", "Tailwind CSS", "Vite", "Streamlit"],
+    "Databases & Vectors": ["Qdrant", "PostgreSQL", "MongoDB", "MySQL"],
+    "Cloud & DevOps": ["Docker", "AWS EC2", "Hugging Face Spaces", "Nginx", "Git", "GitHub Actions", "pytest"],
+    "Languages": ["Python", "C++", "TypeScript", "JavaScript", "Java", "SQL"]
+  }
+}

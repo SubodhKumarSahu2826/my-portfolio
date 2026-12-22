@@ -144,4 +144,71 @@ All colors MUST be HSL.
     border-color: hsl(var(--accent));
     box-shadow: 0 0 10px hsl(var(--accent) / 0.5);
   }
+
+  .avatar-stage {
+    perspective: 1100px;
+  }
+
+  .avatar-tilt {
+    transform-style: preserve-3d;
+    transition: transform 0.16s ease-out;
+  }
+
+  .avatar-motion-idle {
+    animation: avatarFloat 4.6s ease-in-out infinite;
+  }
+
+  .avatar-motion-thinking {
+    animation: avatarPulse 1.5s ease-in-out infinite;
+  }
+
+  .avatar-motion-talking {
+    animation: avatarBob 0.45s ease-in-out infinite;
+  }
+
+  .avatar-orbit-slow {
+    animation: avatarSpin 18s linear infinite;
+  }
+
+  .avatar-orbit-fast {
+    animation: avatarSpin 4s linear infinite;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@keyframes avatarFloat {
+  0%, 100% { transform: translateY(0px) rotateY(-2deg); }
+  50% { transform: translateY(-7px) rotateY(2deg); }
+}
+
+@keyframes avatarPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+@keyframes avatarBob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px) scale(1.015); }
+}
+
+@keyframes avatarSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-motion-idle,
+  .avatar-motion-thinking,
+  .avatar-motion-talking,
+  .avatar-orbit-slow,
+  .avatar-orbit-fast {
+    animation: none;
+  }
 }
