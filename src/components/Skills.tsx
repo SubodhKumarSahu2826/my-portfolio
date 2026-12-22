@@ -1,170 +1,290 @@
-import { Code2, Braces, Server, Cloud, Database, GitBranch, Box, Cpu, Brain, FileCode, Terminal, Zap, Infinity } from 'lucide-react';
+import {
+  BrainCircuit,
+  Workflow,
+  Server,
+  Layout,
+  Cloud,
+  Code2,
+  ArrowUpRight,
+} from 'lucide-react';
 
-const Skills = () => {
-  const skillCategories = [
+interface SkillGroup {
+  index: string;
+  category: string;
+  tagline: string;
+  icon: typeof BrainCircuit;
+  span: string;
+  accent: {
+    iconBg: string;
+    iconText: string;
+    badge: string;
+    borderHover: string;
+    glow: string;
+  };
+  skills: string[];
+  proof: string[];
+}
+
+const SKILL_GROUPS: SkillGroup[] = [
   {
-    category: 'AI & Machine Learning',
-    color: 'from-orange-500 via-red-500 to-pink-500',
-    bgPattern: '🤖',
+    index: '01',
+    category: 'AI, LLMs & Fine-Tuning',
+    tagline: 'Transformer architectures from scratch, quantization, and parameter-efficient fine-tuning',
+    icon: BrainCircuit,
+    span: 'md:col-span-2 lg:col-span-2',
+    accent: {
+      iconBg: 'bg-primary/15 border-primary/30',
+      iconText: 'text-primary',
+      badge: 'border-primary/25 bg-primary/10 text-foreground hover:border-primary/60 hover:bg-primary/15',
+      borderHover: 'hover:border-primary/50',
+      glow: 'from-primary/15 via-violet-500/10 to-transparent',
+    },
     skills: [
-      { name: 'PyTorch', icon: Brain, level: 90 },
-      { name: 'Scikit-learn', icon: Cpu, level: 88 },
-      { name: 'LangChain', icon: Brain, level: 90 },
-      { name: 'LLMs', icon: Cpu, level: 88 },
-    ]
+      'PyTorch',
+      'Transformers',
+      'QLoRA',
+      'PEFT',
+      'llama.cpp',
+      'Scikit-learn',
+      'OpenCV',
+      'NVIDIA NIM',
+    ],
+    proof: ['Glass-GPT', 'Model Distillation Pipeline', 'T5 Summarizer', 'Protein-Bind'],
   },
   {
-    category: 'Backend Development',
-    color: 'from-cyan-500 via-teal-500 to-green-500',
-    bgPattern: '⚙️',
+    index: '02',
+    category: 'RAG, Agents & Evals',
+    tagline: 'Stateful orchestration, vector search, and strict schema-validated evals',
+    icon: Workflow,
+    span: 'md:col-span-1 lg:col-span-1',
+    accent: {
+      iconBg: 'bg-emerald-500/15 border-emerald-500/30',
+      iconText: 'text-emerald-400',
+      badge: 'border-emerald-500/20 bg-emerald-500/5 text-foreground hover:border-emerald-400/50 hover:bg-emerald-500/10',
+      borderHover: 'hover:border-emerald-400/45',
+      glow: 'from-emerald-500/15 via-cyan-500/10 to-transparent',
+    },
     skills: [
-      { name: 'FastAPI', icon: Server, level: 90 },
-      { name: 'Node.js', icon: Server, level: 88 },
-      { name: 'Express.js', icon: Terminal, level: 88 },
-      { name: 'REST APIs', icon: Zap, level: 90 },
-    ]
+      'LangGraph',
+      'LangChain',
+      'Qdrant',
+      'Tavily',
+      'Pydantic',
+      'OpenAI API',
+      'pytest',
+    ],
+    proof: ['Agentic Adaptive RAG', 'Model Distillation Pipeline'],
   },
   {
-    category: 'Frontend Development',
-    color: 'from-blue-500 via-indigo-500 to-purple-500',
-    bgPattern: '💻',
+    index: '03',
+    category: 'Backend & Serving',
+    tagline: 'Async inference APIs, streaming responses, and production web services',
+    icon: Server,
+    span: 'md:col-span-1 lg:col-span-1',
+    accent: {
+      iconBg: 'bg-sky-500/15 border-sky-500/30',
+      iconText: 'text-sky-400',
+      badge: 'border-border bg-background/60 text-foreground hover:border-sky-400/50 hover:bg-sky-500/10',
+      borderHover: 'hover:border-sky-400/45',
+      glow: 'from-sky-500/15 via-primary/10 to-transparent',
+    },
     skills: [
-      { name: 'React', icon: Braces, level: 90 },
-      { name: 'TypeScript', icon: Terminal, level: 85 },
-      { name: 'Tailwind CSS', icon: Braces, level: 90 },
-      { name: 'Vite', icon: Zap, level: 85 },
-    ]
+      'FastAPI',
+      'Gradio',
+      'SSE Streaming',
+      'Node.js',
+      'Express.js',
+      'Flask',
+      'REST APIs',
+    ],
+    proof: ['Glass-GPT', 'Agentic Adaptive RAG', 'T5 Summarizer'],
   },
   {
-    category: 'Cloud & DevOps',
-    color: 'from-sky-500 via-blue-500 to-indigo-500',
-    bgPattern: '☁️',
+    index: '04',
+    category: 'Frontend & Interfaces',
+    tagline: 'Interactive studios, dashboards, and responsive full-stack web apps',
+    icon: Layout,
+    span: 'md:col-span-1 lg:col-span-1',
+    accent: {
+      iconBg: 'bg-violet-500/15 border-violet-500/30',
+      iconText: 'text-violet-400',
+      badge: 'border-border bg-background/60 text-foreground hover:border-violet-400/50 hover:bg-violet-500/10',
+      borderHover: 'hover:border-violet-400/45',
+      glow: 'from-violet-500/15 via-primary/10 to-transparent',
+    },
     skills: [
-      { name: 'Docker', icon: Box, level: 88 },
-      { name: 'AWS EC2', icon: Cloud, level: 85 },
-      { name: 'Nginx', icon: Server, level: 82 },
-      { name: 'Git', icon: GitBranch, level: 92 },
-      { name: 'GitHub Actions', icon: Infinity, level: 80 },
-    ]
+      'React',
+      'Next.js',
+      'Tailwind CSS',
+      'Vite',
+      'Streamlit',
+      'HTML / CSS',
+    ],
+    proof: ['Protein-Bind', 'Agentic Adaptive RAG', 'Job Portal'],
   },
   {
-    category: 'Databases',
-    color: 'from-emerald-500 via-green-500 to-lime-500',
-    bgPattern: '💾',
-    skills: [
-      { name: 'PostgreSQL', icon: Database, level: 88 },
-      { name: 'MongoDB', icon: Database, level: 90 },
-      { name: 'MySQL', icon: Database, level: 88 },
-      { name: 'Qdrant', icon: Database, level: 85 },
-    ]
+    index: '05',
+    category: 'Languages',
+    tagline: 'Core systems, ML, robotics, and web engineering languages',
+    icon: Code2,
+    span: 'md:col-span-1 lg:col-span-1',
+    accent: {
+      iconBg: 'bg-primary/15 border-primary/30',
+      iconText: 'text-primary',
+      badge: 'border-border bg-background/60 text-foreground hover:border-primary/50 hover:bg-primary/10',
+      borderHover: 'hover:border-primary/45',
+      glow: 'from-primary/12 via-sky-500/10 to-transparent',
+    },
+    skills: ['Python', 'C++', 'TypeScript', 'JavaScript', 'Java', 'SQL'],
+    proof: ['Glass-GPT', 'Kinova Bionic Hand (BARC)'],
   },
   {
-    category: 'Programming Languages',
-    color: 'from-violet-500 via-fuchsia-500 to-pink-500',
-    bgPattern: '🔤',
+    index: '06',
+    category: 'Cloud, Data & MLOps',
+    tagline: 'Containerized deployments, relational/document stores, and CI workflows',
+    icon: Cloud,
+    span: 'md:col-span-2 lg:col-span-3',
+    accent: {
+      iconBg: 'bg-cyan-500/15 border-cyan-500/30',
+      iconText: 'text-cyan-400',
+      badge: 'border-border bg-background/60 text-foreground hover:border-cyan-400/50 hover:bg-cyan-500/10',
+      borderHover: 'hover:border-cyan-400/45',
+      glow: 'from-cyan-500/12 via-emerald-500/8 to-transparent',
+    },
     skills: [
-      { name: 'Python', icon: FileCode, level: 90 },
-      { name: 'C++', icon: Code2, level: 87 },
-      { name: 'JavaScript', icon: Braces, level: 80 },
-      { name: 'TypeScript', icon: Terminal, level: 75 },
-      
-    ]
+      'Docker',
+      'Hugging Face Spaces',
+      'AWS EC2',
+      'Nginx',
+      'GitHub Actions',
+      'PostgreSQL',
+      'MongoDB',
+      'MySQL',
+      'Git',
+      'ROS',
+    ],
+    proof: ['Glass-GPT', 'Cyber Honeypot', 'Agentic Adaptive RAG', 'Kinova Bionic Hand'],
   },
 ];
 
+const UNIQUE_SKILLS_COUNT = new Set(SKILL_GROUPS.flatMap((g) => g.skills)).size;
+const PROOF_PROJECTS_COUNT = new Set(SKILL_GROUPS.flatMap((g) => g.proof)).size;
+
+const Skills = () => {
+  const scrollToProjects = () => {
+    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
-    <section id="skills" className="py-20 px-4 relative overflow-hidden">
-      {/* Animated background pattern */}
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-card/20 to-background" />
-      
-      <div className="container mx-auto relative z-10">
-        <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 text-gradient">
-          Tech Stack
-        </h2>
-        <p className="text-center text-muted-foreground mb-16 max-w-2xl mx-auto">
-          A comprehensive arsenal of cutting-edge technologies across full-stack development, cloud infrastructure, and AI/ML
-        </p>
+    <section id="skills" className="py-20 md:py-24 px-4 relative overflow-hidden">
+      {/* Subtle architectural divider glow */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,hsl(var(--primary)/0.08),transparent_55%)]" />
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-          {skillCategories.map((category, catIdx) => (
-            <div
-              key={category.category}
-              className="group relative animate-fade-in"
-              style={{ animationDelay: `${catIdx * 0.1}s` }}
-            >
-              {/* Glowing background */}
-              <div className={`absolute -inset-0.5 bg-gradient-to-r ${category.color} rounded-2xl opacity-0 group-hover:opacity-20 blur-xl transition-opacity duration-500`} />
-              
-              <div className="relative bg-card border border-border group-hover:border-primary/40 rounded-2xl p-6 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 h-full">
-                {/* Category header with emoji */}
-                <div className="flex items-center justify-between mb-6">
-                  <span className={`inline-block px-4 py-1.5 rounded-full bg-gradient-to-r ${category.color} text-white text-sm font-bold shadow-lg`}>
-                    {category.category}
-                  </span>
-                  <span className="text-3xl group-hover:scale-125 transition-transform duration-300">
-                    {category.bgPattern}
-                  </span>
-                </div>
-
-                {/* Skills list */}
-                <div className="space-y-4">
-                  {category.skills.map((skill, skillIdx) => {
-                    const Icon = skill.icon;
-                    return (
-                      <div key={skill.name} className="group/skill">
-                        <div className="flex items-center justify-between mb-2">
-                          <div className="flex items-center gap-3">
-                            <div className="relative">
-                              <div className={`absolute inset-0 bg-gradient-to-r ${category.color} rounded-lg opacity-20 blur-sm`} />
-                              <div className={`relative p-2 rounded-lg bg-gradient-to-r ${category.color} bg-opacity-10`}>
-                                <Icon className="h-4 w-4 text-primary group-hover/skill:scale-110 transition-transform" />
-                              </div>
-                            </div>
-                            <span className="font-semibold text-sm group-hover/skill:text-primary transition-colors">
-                              {skill.name}
-                            </span>
-                          </div>
-                          <span className="text-xs text-muted-foreground font-mono bg-muted/50 px-2 py-1 rounded">
-                            {skill.level}%
-                          </span>
-                        </div>
-                        
-                        {/* Animated progress bar */}
-                        <div className="relative h-2 bg-muted/30 rounded-full overflow-hidden">
-                          <div
-                            className={`absolute inset-y-0 left-0 bg-gradient-to-r ${category.color} rounded-full transition-all duration-1000 ease-out group-hover/skill:shadow-lg shimmer`}
-                            style={{ 
-                              width: `${skill.level}%`,
-                              animationDelay: `${(catIdx * 3 + skillIdx) * 0.15}s`
-                            }}
-                          />
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          ))}
+      <div className="container mx-auto max-w-6xl relative z-10">
+        {/* Section header */}
+        <div className="text-center max-w-2xl mx-auto mb-12 md:mb-16">
+          <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-primary mb-3 px-3 py-1 rounded-full border border-primary/25 bg-primary/10">
+            Capabilities & Stack
+          </div>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 text-gradient">
+            Tech Stack
+          </h2>
+          <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+            Production tools across LLM engineering, agentic RAG pipelines, model serving, and full-stack development — backed by shipped projects rather than self-rated bars.
+          </p>
         </div>
 
-        {/* Stats footer */}
-        <div className="flex flex-wrap justify-center gap-8 pt-8 border-t border-border/50">
-          <div className="text-center">
-            <div className="text-3xl font-bold text-gradient mb-1">17+</div>
-            <div className="text-sm text-muted-foreground">Technologies</div>
+        {/* Asymmetric bento grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+          {SKILL_GROUPS.map((group) => {
+            const Icon = group.icon;
+            return (
+              <div
+                key={group.category}
+                className={`group relative rounded-2xl border border-border bg-card/75 backdrop-blur-md p-5 md:p-6 transition-all duration-300 ${group.span} ${group.accent.borderHover} hover:-translate-y-0.5 flex flex-col`}
+              >
+                {/* Soft hover gradient wash */}
+                <div
+                  className={`pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-br ${group.accent.glow} opacity-0 group-hover:opacity-100 transition-opacity duration-300`}
+                />
+
+                <div className="relative flex flex-col h-full">
+                  {/* Top row: icon + title + monospace index */}
+                  <div className="flex items-start justify-between gap-4 mb-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className={`p-2.5 rounded-xl border ${group.accent.iconBg} shrink-0`}>
+                        <Icon className={`h-5 w-5 ${group.accent.iconText}`} />
+                      </div>
+                      <h3 className="text-base md:text-lg font-semibold text-foreground leading-snug whitespace-nowrap">
+                        {group.category}
+                      </h3>
+                    </div>
+                    <span className="font-mono text-xs text-muted-foreground/70 pt-1 shrink-0">
+                      {group.index}
+                    </span>
+                  </div>
+
+                  <p className="text-xs md:text-sm text-muted-foreground mb-4 leading-relaxed">
+                    {group.tagline}
+                  </p>
+
+                  {/* Skill pills */}
+                  <div className="flex flex-wrap gap-2 mb-5">
+                    {group.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className={`font-mono text-xs px-3 py-1.5 rounded-lg border transition-colors duration-200 ${group.accent.badge}`}
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Built-with proof footer */}
+                  <div className="mt-auto pt-4 border-t border-border/60 flex items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+                      <span className="uppercase tracking-wider text-[10px] font-mono text-muted-foreground/80">
+                        Used in
+                      </span>
+                      {group.proof.map((proj, idx) => (
+                        <span key={proj} className="inline-flex items-center gap-2 text-foreground/85">
+                          <span>{proj}</span>
+                          {idx < group.proof.length - 1 && (
+                            <span className="text-muted-foreground/50" aria-hidden="true">·</span>
+                          )}
+                        </span>
+                      ))}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={scrollToProjects}
+                      aria-label={`View ${group.category} projects`}
+                      className="shrink-0 p-1.5 rounded-lg text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
+                    >
+                      <ArrowUpRight className="h-4 w-4" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Auto-computed summary strip */}
+        <div className="mt-8 rounded-2xl border border-border/70 bg-card/40 backdrop-blur-sm px-6 py-4 flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
+          <div className="flex items-baseline gap-2.5">
+            <span className="font-mono text-2xl font-bold text-gradient">{UNIQUE_SKILLS_COUNT}</span>
+            <span className="text-xs uppercase tracking-wider text-muted-foreground">Core Technologies</span>
           </div>
-          <div className="text-center">
-            <div className="text-3xl font-bold text-gradient mb-1">5</div>
-            <div className="text-sm text-muted-foreground">Categories</div>
+          <div className="hidden sm:block h-5 w-px bg-border" />
+          <div className="flex items-baseline gap-2.5">
+            <span className="font-mono text-2xl font-bold text-gradient">{SKILL_GROUPS.length}</span>
+            <span className="text-xs uppercase tracking-wider text-muted-foreground">Focus Areas</span>
           </div>
-          <div className="text-center">
-            <div className="text-3xl font-bold text-gradient mb-1">85%</div>
-            <div className="text-sm text-muted-foreground">Avg Proficiency</div>
-          </div>
-          <div className="text-center">
-            <div className="text-3xl font-bold text-gradient mb-1">∞</div>
-            <div className="text-sm text-muted-foreground">Learning Spirit</div>
+          <div className="hidden sm:block h-5 w-px bg-border" />
+          <div className="flex items-baseline gap-2.5">
+            <span className="font-mono text-2xl font-bold text-gradient">{PROOF_PROJECTS_COUNT}+</span>
+            <span className="text-xs uppercase tracking-wider text-muted-foreground">Shipped Projects Referenced</span>
           </div>
         </div>
       </div>
