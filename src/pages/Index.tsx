@@ -9,25 +9,31 @@ import Experience from '@/components/Experience';
 import Achievements from '@/components/Achievements';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
+import PortfolioChatbot from '@/components/PortfolioChatbot';
+import { AvatarChatProvider } from '@/context/AvatarChatContext';
 
 const Index = () => {
   return (
-    <div className="relative min-h-screen">
-      <ParticleBackground />
-      <FloatingTechElements />
-      <Navigation />
-      
-      <main className="relative z-10">
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Experience />
-        <Achievements />
-        <Contact />
-        <Footer />
-      </main>
-    </div>
+    <AvatarChatProvider>
+      <div className="relative min-h-screen">
+        <ParticleBackground />
+        <FloatingTechElements />
+        <Navigation />
+        
+        <main className="relative z-10">
+          <Hero />
+          <About />
+          <Skills />
+          <Projects />
+          <Experience />
+          <Achievements />
+          <Contact />
+          <Footer />
+        </main>
+
+        <PortfolioChatbot />
+      </div>
+    </AvatarChatProvider>
   );
 };
 
